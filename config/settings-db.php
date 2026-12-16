@@ -69,4 +69,16 @@ return [
 
     'group_from_key' => true,
 
+    /*
+    |--------------------------------------------------------------------------
+    | Blade directive
+    |--------------------------------------------------------------------------
+    |
+    | Name of the Blade directive that echoes an escaped setting, for example
+    | @setting('site.name', 'My App'). Set to null to skip registering it.
+    |
+    */
+
+    'blade_directive' => 'setting',
+
 ];

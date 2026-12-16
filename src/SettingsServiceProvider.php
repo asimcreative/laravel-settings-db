@@ -10,6 +10,7 @@ use AsimCreative\SettingsDb\Console\ListSettingsCommand;
 use AsimCreative\SettingsDb\Console\SetSettingCommand;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\View\Compilers\BladeCompiler;
 
 final class SettingsServiceProvider extends ServiceProvider
 {
@@ -31,6 +32,8 @@ final class SettingsServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        $this->registerBladeDirective();
+
         if (! $this->app->runningInConsole()) {
             return;
         }
@@ -49,5 +52,18 @@ final class SettingsServiceProvider extends ServiceProvider
             ListSettingsCommand::class,
             ForgetSettingCommand::class,
         ]);
+    }
+
+    private function registerBladeDirective(): void
+    {
+        $name = $this->app->make('config')->get('settings-db.blade_directive');
+
+        if (! is_string($name) || $name === '') {
+            return;
+        }
+
+        $this->callAfterResolving('blade.compiler', static function (BladeCompiler $blade) use ($name): void {
+            $blade->directive($name, static fn (string $expression): string => '<?php echo e(app(\\'.SettingsManager::class.'::class)->get('.$expression.')); ?>');
+        });
     }
 }
