@@ -1,10 +1,8 @@
 # Laravel Settings DB
 
-[![Latest Version on Packagist](https://img.shields.io/packagist/v/asimcreative/laravel-settings-db.svg?style=flat-square)](https://packagist.org/packages/asimcreative/laravel-settings-db)
-[![PHP Version](https://img.shields.io/packagist/php-v/asimcreative/laravel-settings-db.svg?style=flat-square)](https://packagist.org/packages/asimcreative/laravel-settings-db)
+[![PHP 8.2+](https://img.shields.io/badge/PHP-8.2%2B-777BB4?style=flat-square&logo=php&logoColor=white)](https://www.php.net)
 [![Laravel](https://img.shields.io/badge/laravel-12.x%20%7C%2013.x-FF2D20?style=flat-square&logo=laravel&logoColor=white)](https://laravel.com)
-[![Total Downloads](https://img.shields.io/packagist/dt/asimcreative/laravel-settings-db.svg?style=flat-square)](https://packagist.org/packages/asimcreative/laravel-settings-db)
-[![License](https://img.shields.io/packagist/l/asimcreative/laravel-settings-db.svg?style=flat-square)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](LICENSE)
 
 Typed application settings for Laravel, stored in your database and served from a single cache key.
 
@@ -30,8 +28,11 @@ Settings::group('site');                   // ['site.name' => ..., 'site.open' =
 
 ## Installation
 
+Not on Packagist yet, so Composer installs it straight from GitHub.
+
 ```bash
-composer require asimcreative/laravel-settings-db
+composer config repositories.laravel-settings-db vcs https://github.com/asimcreative/laravel-settings-db
+composer require asimcreative/laravel-settings-db:^1.0
 ```
 
 The service provider and the `Settings` facade alias are registered automatically.
