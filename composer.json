@@ -1,0 +1,67 @@
+{
+    "name": "asimcreative/laravel-settings-db",
+    "description": "Typed application settings for Laravel, stored in the database and served from a single cache key: helper, facade, casts (bool, int, float, array, encrypted), groups, artisan commands and a Blade directive.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "laravel",
+        "settings",
+        "config",
+        "database",
+        "cache",
+        "typed",
+        "encrypted",
+        "options"
+    ],
+    "homepage": "https://github.com/asimcreative/laravel-settings-db",
+    "authors": [
+        {
+            "name": "Muhammad Asim Saleem",
+            "homepage": "https://www.asimsaleem.dev",
+            "role": "Developer"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/asimcreative/laravel-settings-db/issues",
+        "source": "https://github.com/asimcreative/laravel-settings-db"
+    },
+    "require": {
+        "php": "^8.2",
+        "illuminate/cache": "^12.0 || ^13.0",
+        "illuminate/console": "^12.0 || ^13.0",
+        "illuminate/contracts": "^12.0 || ^13.0",
+        "illuminate/database": "^12.0 || ^13.0",
+        "illuminate/encryption": "^12.0 || ^13.0",
+        "illuminate/support": "^12.0 || ^13.0",
+        "illuminate/view": "^12.0 || ^13.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^10.0 || ^11.0",
+        "phpunit/phpunit": "^11.0 || ^12.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "AsimCreative\\SettingsDb\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "AsimCreative\\SettingsDb\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "AsimCreative\\SettingsDb\\SettingsServiceProvider"
+            ]
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
