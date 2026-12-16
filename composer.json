@@ -42,7 +42,10 @@
     "autoload": {
         "psr-4": {
             "AsimCreative\\SettingsDb\\": "src/"
-        }
+        },
+        "files": [
+            "src/helpers.php"
+        ]
     },
     "autoload-dev": {
         "psr-4": {
@@ -56,7 +59,10 @@
         "laravel": {
             "providers": [
                 "AsimCreative\\SettingsDb\\SettingsServiceProvider"
-            ]
+            ],
+            "aliases": {
+                "Settings": "AsimCreative\\SettingsDb\\Facades\\Settings"
+            }
         }
     },
     "config": {
