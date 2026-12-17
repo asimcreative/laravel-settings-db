@@ -1,11 +1,6 @@
 # Laravel Settings DB
 
-[![CI](https://github.com/asimcreative/laravel-settings-db/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/laravel-settings-db/actions/workflows/ci.yml)
-[![Latest Version](https://img.shields.io/packagist/v/asimcreative/laravel-settings-db.svg)](https://packagist.org/packages/asimcreative/laravel-settings-db)
-[![Total Downloads](https://img.shields.io/packagist/dt/asimcreative/laravel-settings-db.svg)](https://packagist.org/packages/asimcreative/laravel-settings-db)
-[![PHP 8.2+](https://img.shields.io/badge/PHP-8.2%2B-777BB4?style=flat-square&logo=php&logoColor=white)](https://www.php.net)
-[![Laravel](https://img.shields.io/badge/laravel-12.x%20%7C%2013.x-FF2D20?style=flat-square&logo=laravel&logoColor=white)](https://laravel.com)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](LICENSE)
+[![CI](https://github.com/asimcreative/laravel-settings-db/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/laravel-settings-db/actions/workflows/ci.yml) [![Latest Version](https://img.shields.io/packagist/v/asimcreative/laravel-settings-db.svg)](https://packagist.org/packages/asimcreative/laravel-settings-db) [![Total Downloads](https://img.shields.io/packagist/dt/asimcreative/laravel-settings-db.svg)](https://packagist.org/packages/asimcreative/laravel-settings-db) [![PHP 8.2+](https://img.shields.io/badge/PHP-8.2%2B-777BB4?style=flat-square&logo=php&logoColor=white)](https://www.php.net) [![Laravel](https://img.shields.io/badge/laravel-12.x%20%7C%2013.x-FF2D20?style=flat-square&logo=laravel&logoColor=white)](https://laravel.com) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](LICENSE)
 
 Typed application settings for Laravel, stored in your database and served from a single cache key.
 
