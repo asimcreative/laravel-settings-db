@@ -170,7 +170,10 @@ enum SettingType: string
             return (int) $value;
         }
 
-        if (is_float($value) && floor($value) === $value) {
+        // Only whole floats that fit in an int: (int) INF is 0 and (int) 1e20
+        // is an unrelated number, which would silently store the wrong value.
+        // (float) PHP_INT_MAX rounds up to 2^63, which no longer fits.
+        if (is_float($value) && floor($value) === $value && $value >= PHP_INT_MIN && $value < PHP_INT_MAX) {
             return (int) $value;
         }
 

@@ -125,6 +125,7 @@ final class SettingTypeTest extends TestCase
     {
         $this->assertSame(10, SettingType::Integer->coerce('10'));
         $this->assertSame(10, SettingType::Integer->coerce(10.0));
+        $this->assertSame(PHP_INT_MIN, SettingType::Integer->coerce((float) PHP_INT_MIN));
         $this->assertSame(1.25, SettingType::Float->coerce('1.25'));
         $this->assertSame(3.0, SettingType::Float->coerce(3));
         $this->assertSame(['a' => 1], SettingType::Array->coerce('{"a":1}'));
@@ -138,6 +139,11 @@ final class SettingTypeTest extends TestCase
     {
         yield 'word as int' => [SettingType::Integer, 'ten'];
         yield 'fraction as int' => [SettingType::Integer, 1.5];
+        yield 'infinity as int' => [SettingType::Integer, INF];
+        yield 'negative infinity as int' => [SettingType::Integer, -INF];
+        yield 'NaN as int' => [SettingType::Integer, NAN];
+        yield 'float above the int range' => [SettingType::Integer, 1e20];
+        yield 'float at 2^63' => [SettingType::Integer, (float) PHP_INT_MAX];
         yield 'word as float' => [SettingType::Float, 'abc'];
         yield 'word as bool' => [SettingType::Boolean, 'maybe'];
         yield 'array as string' => [SettingType::String, ['a']];

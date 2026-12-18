@@ -4,6 +4,12 @@ All notable changes to `asimcreative/laravel-settings-db` are documented in this
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- Coercing a float to `int` now refuses `INF`, `-INF` and whole floats outside the integer range (such as `1e20`) with `InvalidSettingValue`, like any other lossy coercion. Before, PHP's `(int)` cast silently stored `0` for infinity and an unrelated number for `1e20`.
+
 ## [1.0.1] - 2026-12-16
 
 ### Changed
