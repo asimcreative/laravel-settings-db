@@ -133,6 +133,22 @@ final class SettingsManagerTest extends TestCase
     }
 
     #[Test]
+    public function keys_made_of_digits_can_be_listed(): void
+    {
+        $this->settings()->set('2026', 'Budget year');
+        $this->settings()->set('404', 'Not found text', group: 'pages');
+
+        $this->assertSame(['2026' => 'Budget year', '404' => 'Not found text'], $this->settings()->all());
+        $this->assertSame(['404' => 'Not found text'], $this->settings()->group('pages'));
+        $this->artisan('settings:list')
+            ->expectsTable(['Key', 'Group', 'Type', 'Value'], [
+                ['2026', '-', 'string', 'Budget year'],
+                ['404', 'pages', 'string', 'Not found text'],
+            ])
+            ->assertSuccessful();
+    }
+
+    #[Test]
     public function the_table_and_connection_are_configurable(): void
     {
         $this->app['config']->set('settings-db.table', 'app_options');

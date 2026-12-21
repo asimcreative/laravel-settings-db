@@ -112,8 +112,9 @@ class SettingsManager
     {
         $values = [];
 
+        // PHP turns array keys such as "2026" into integers.
         foreach (array_keys($this->records()) as $key) {
-            $values[$key] = $this->get($key);
+            $values[$key] = $this->get((string) $key);
         }
 
         return $values;
@@ -130,7 +131,7 @@ class SettingsManager
 
         foreach ($this->records() as $key => $record) {
             if ($record['group'] === $group) {
-                $values[$key] = $this->get($key);
+                $values[$key] = $this->get((string) $key);
             }
         }
 

@@ -33,7 +33,7 @@ final class ListSettingsCommand extends Command
 
             $value = $type === SettingType::Encrypted && ! $this->option('reveal')
                 ? '********'
-                : Str::limit($this->formatValue($settings->get($key)), 60);
+                : Str::limit($this->formatValue($settings->get((string) $key)), 60);
 
             $rows[] = [$key, $record['group'] ?? '-', $type->value, $value];
         }
