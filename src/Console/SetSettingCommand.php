@@ -56,8 +56,10 @@ final class SetSettingCommand extends Command
 
     private function configuredCast(string $key): ?string
     {
-        $cast = $this->laravel['config']->get("settings-db.casts.{$key}");
+        // The key itself contains dots, so it cannot be part of a config path:
+        // config('settings-db.casts.mail.password') looks for casts > mail > password.
+        $cast = $this->laravel['config']->get('settings-db.casts', [])[$key] ?? null;
 
-        return is_string($cast) ? $cast : null;
+        return $cast instanceof SettingType ? $cast->value : (is_string($cast) ? $cast : null);
     }
 }

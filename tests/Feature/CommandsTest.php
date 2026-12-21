@@ -41,6 +41,22 @@ final class CommandsTest extends TestCase
     }
 
     #[Test]
+    public function set_uses_the_casts_config_for_dotted_keys(): void
+    {
+        $this->configure(['casts' => ['mail.password' => 'encrypted', 'shop.tax_rate' => SettingType::Float]]);
+
+        $this->artisan('settings:set', ['key' => 'mail.password', 'value' => 'hunter2'])
+            ->expectsOutputToContain('(encrypted)')
+            ->doesntExpectOutputToContain('hunter2')
+            ->assertSuccessful();
+        $this->artisan('settings:set', ['key' => 'shop.tax_rate', 'value' => '17.5'])->assertSuccessful();
+
+        $this->assertSame(SettingType::Encrypted, $this->settings()->typeOf('mail.password'));
+        $this->assertSame('hunter2', $this->settings()->get('mail.password'));
+        $this->assertSame(17.5, $this->settings()->get('shop.tax_rate'));
+    }
+
+    #[Test]
     public function set_parses_json_for_arrays(): void
     {
         $this->artisan('settings:set', ['key' => 'shop.currencies', 'value' => '["PKR","USD"]', '--type' => 'array'])

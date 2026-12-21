@@ -9,6 +9,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ### Fixed
 
 - Coercing a float to `int` now refuses `INF`, `-INF` and whole floats outside the integer range (such as `1e20`) with `InvalidSettingValue`, like any other lossy coercion. Before, PHP's `(int)` cast silently stored `0` for infinity and an unrelated number for `1e20`.
+- `settings:set` never found the `casts` entry of a key that contains a dot, such as `mail.password`. A new key with an `encrypted` cast was stored as **plain text** and printed. The cast is now used, also when it is a `SettingType` case. If you set such a key with the command, run it again to encrypt the value.
 
 ## [1.0.1] - 2026-12-16
 
